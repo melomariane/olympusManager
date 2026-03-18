@@ -1,0 +1,22 @@
+# Root .gitignore for Olympus Manager
+
+# Ignore node_modules in all subfolders
+**/node_modules/
+
+# Ignore .next folders in frontend
+**/frontend/.next/
+
+# Ignore dist folders in backend
+**/backend/dist/
+
+# Env files
+.env
+.env.local
+
+# IDE files
+.vscode/
+.idea/
+.DS_Store
+
+# Prisma generated
+**/prisma/generated/

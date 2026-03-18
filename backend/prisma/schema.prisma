@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "sqlserver"
+}
+
+model Client {
+  id        String    @id @default(uuid())
+  name      String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  projects  Project[]
+}
+
+model Project {
+  id          String       @id @default(uuid())
+  name        String
+  description String?
+  clientId    String
+  status      String       @default("Planejamento")
+  startDate   DateTime?
+  endDate     DateTime?
+  totalBudget Float?       @default(0)
+  manager     String?
+  analistPed  String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  allocations Allocation[]
+  finances    Finance[]
+  investments Investment[]
+  client      Client       @relation(fields: [clientId], references: [id])
+  schedules   Schedule[]
+}
+
+model Schedule {
+  id             String       @id @default(uuid())
+  projectId      String
+  milestone      String
+  category       String       // Categoria: iniciação do projeto, kick off, etc.
+  startDate      DateTime     // Data de início da atividade
+  targetDate     DateTime     // Data prevista de fim
+  actualEndDate  DateTime?    // Data real de conclusão
+  status         String       @default("Pendente")
+  progressPercent Float        @default(0) // Progresso automático baseado em datas
+  stages         String?      // Etapas da tarefa (kick off, desenvolvimento, entrega, etc.) armazenadas como CSV
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  project        Project      @relation(fields: [projectId], references: [id])
+  subtasks       Subtask[]
+}
+
+model Subtask {
+  id          String   @id @default(uuid())
+  scheduleId  String
+  name        String   // Nome da subtarefa
+  description String?
+  status      String   @default("Pendente") // Pendente, Em andamento, Concluída
+  startDate   DateTime?
+  endDate     DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  schedule    Schedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+}
+
+model Investment {
+  id          String   @id @default(uuid())
+  projectId   String
+  description String
+  amount      Float
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  project     Project  @relation(fields: [projectId], references: [id])
+}
+
+model Finance {
+  id          String   @id @default(uuid())
+  projectId   String
+  category    String
+  description String
+  amount      Float
+  date        DateTime
+  received    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  project     Project  @relation(fields: [projectId], references: [id])
+}
+
+model Allocation {
+  id        String   @id @default(uuid())
+  projectId String
+  role      String
+  hours     Int
+  startDate DateTime
+  endDate   DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  project   Project  @relation(fields: [projectId], references: [id])
+}
