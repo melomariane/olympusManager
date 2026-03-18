@@ -8,6 +8,10 @@ class SubtaskDto {
 
   @IsString()
   @IsOptional()
+  description?: string;
+
+  @IsString()
+  @IsOptional()
   status?: string;
 
   @IsDateString()
@@ -19,10 +23,38 @@ class SubtaskDto {
   endDate?: string;
 }
 
+class LevelDto {
+  @IsString()
+  @IsNotEmpty()
+  name: string;
+
+  @IsDateString()
+  @IsOptional()
+  startDate?: string;
+
+  @IsDateString()
+  @IsOptional()
+  targetDate?: string;
+
+  @IsString()
+  @IsOptional()
+  status?: string;
+}
+
 export class CreateScheduleDto {
     @IsString()
     @IsNotEmpty()
     projectId: string;
+
+    @IsOptional()
+    @ValidateNested()
+    @Type(() => LevelDto)
+    macro?: LevelDto;
+
+    @IsOptional()
+    @ValidateNested()
+    @Type(() => LevelDto)
+    process?: LevelDto;
 
     @IsString()
     @IsNotEmpty()
@@ -50,6 +82,10 @@ export class CreateScheduleDto {
 
     @IsOptional()
     progressPercent?: number;
+
+    @IsString()
+    @IsOptional()
+    edt?: string;
 
     @IsString()
     @IsOptional()

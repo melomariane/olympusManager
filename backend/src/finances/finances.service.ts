@@ -10,24 +10,31 @@ export class FinancesService {
 
   create(createFinanceDto: CreateFinanceDto) {
     return this.prisma.finance.create({
-      data: createFinanceDto,
+      data: {
+        ...createFinanceDto,
+        date: new Date(createFinanceDto.date)
+      },
     });
   }
 
   findAll() {
-    return this.prisma.finance.findMany();
+    return this.prisma.finance.findMany({ include: { project: true } });
   }
 
   findOne(id: string) {
     return this.prisma.finance.findUnique({
       where: { id },
+      include: { project: true }
     });
   }
 
   update(id: string, updateFinanceDto: UpdateFinanceDto) {
     return this.prisma.finance.update({
       where: { id },
-      data: updateFinanceDto,
+      data: {
+        ...updateFinanceDto,
+        date: updateFinanceDto.date ? new Date(updateFinanceDto.date) : undefined
+      },
     });
   }
 

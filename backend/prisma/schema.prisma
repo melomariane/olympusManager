@@ -37,19 +37,23 @@ model Project {
 }
 
 model Schedule {
-  id              String    @id @default(uuid())
+  id              String     @id @default(uuid())
   projectId       String
   milestone       String
+  edt             String? // EDT: 1, 1.1, 1.1.1
   category        String // Categoria: iniciação do projeto, kick off, etc.
   startDate       DateTime // Data de início da atividade
   targetDate      DateTime // Data prevista de fim
   actualEndDate   DateTime? // Data real de conclusão
-  status          String    @default("Pendente")
-  progressPercent Float     @default(0) // Progresso automático baseado em datas
+  status          String     @default("Pendente")
+  progressPercent Float      @default(0) // Progresso automático baseado em datas
   stages          String? // Etapas da tarefa (kick off, desenvolvimento, entrega, etc.) armazenadas como CSV
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
-  project         Project   @relation(fields: [projectId], references: [id])
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  project         Project    @relation(fields: [projectId], references: [id])
+  parentId        String?
+  parent          Schedule?  @relation("ScheduleToSchedule", fields: [parentId], references: [id], onUpdate: NoAction, onDelete: NoAction)
+  children        Schedule[] @relation("ScheduleToSchedule")
   subtasks        Subtask[]
 }
 
@@ -80,9 +84,10 @@ model Investment {
 model Finance {
   id          String   @id @default(uuid())
   projectId   String
-  category    String
+  rubrica     String
   description String
-  amount      Float
+  plannedAmount Float    @default(0)
+  actualAmount  Float    @default(0)
   date        DateTime
   received    Boolean  @default(false)
   createdAt   DateTime @default(now())

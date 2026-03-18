@@ -7,7 +7,7 @@ export class CreateFinanceDto {
 
     @IsString()
     @IsNotEmpty()
-    category: string;
+    rubrica: string;
 
     @IsString()
     @IsNotEmpty()
@@ -15,7 +15,11 @@ export class CreateFinanceDto {
 
     @IsNumber()
     @IsNotEmpty()
-    amount: number;
+    plannedAmount: number;
+
+    @IsNumber()
+    @IsNotEmpty()
+    actualAmount: number;
 
     @IsDateString()
     @IsNotEmpty()
