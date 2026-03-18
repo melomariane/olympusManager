@@ -133,6 +133,7 @@ export function EntradaDados() {
                   <form onSubmit={(e) => {
                     const f = new FormData(e.currentTarget);
                     handleSubmit(e, "projects", {
+                      code: f.get("code"),
                       name: f.get("name"),
                       description: f.get("description"),
                       clientId: selectedClientId,
@@ -144,7 +145,11 @@ export function EntradaDados() {
                       analistPed: f.get("analistPed"),
                     });
                   }} className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      <div className="space-y-2">
+                        <Label htmlFor="proj-code" className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Project Code</Label>
+                        <Input id="proj-code" name="code" placeholder="Ex: PRJ-001" className="rounded-none border-gray-300 h-10 font-mono" required />
+                      </div>
                       <div className="space-y-2">
                         <Label htmlFor="proj-name" className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Project Name</Label>
                         <Input id="proj-name" name="name" placeholder="Ex: Expansion_Tier_1" className="rounded-none border-gray-300 h-10 font-semibold" required />

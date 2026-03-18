@@ -8,8 +8,8 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     // Config para SQL Server Authentication
     const config = {
       server: process.env.DB_SERVER || 'localhost',
-      user: process.env.DB_USER || 'tiago',
-      password: process.env.DB_PASSWORD || 'SenhaForte123!',
+      user: process.env.DB_USER || 'duda',
+      password: process.env.DB_PASSWORD || 'duda123',
       database: process.env.DB_DATABASE || 'master',
       options: {
         encrypt: false, // Local SQL Server

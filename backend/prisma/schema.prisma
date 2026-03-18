@@ -1,5 +1,5 @@
 generator client {
-  provider = "prisma-client-js"
+  provider   = "prisma-client-js"
   engineType = "library"
 }
 
@@ -17,7 +17,8 @@ model Client {
 
 model Project {
   id          String       @id @default(uuid())
-  name        String
+  code        String       @unique
+  name        String       @unique
   description String?
   clientId    String
   status      String       @default("Planejamento")
@@ -36,33 +37,33 @@ model Project {
 }
 
 model Schedule {
-  id             String       @id @default(uuid())
-  projectId      String
-  milestone      String
-  category       String       // Categoria: iniciação do projeto, kick off, etc.
-  startDate      DateTime     // Data de início da atividade
-  targetDate     DateTime     // Data prevista de fim
-  actualEndDate  DateTime?    // Data real de conclusão
-  status         String       @default("Pendente")
-  progressPercent Float        @default(0) // Progresso automático baseado em datas
-  stages         String?      // Etapas da tarefa (kick off, desenvolvimento, entrega, etc.) armazenadas como CSV
-  createdAt      DateTime     @default(now())
-  updatedAt      DateTime     @updatedAt
-  project        Project      @relation(fields: [projectId], references: [id])
-  subtasks       Subtask[]
+  id              String    @id @default(uuid())
+  projectId       String
+  milestone       String
+  category        String // Categoria: iniciação do projeto, kick off, etc.
+  startDate       DateTime // Data de início da atividade
+  targetDate      DateTime // Data prevista de fim
+  actualEndDate   DateTime? // Data real de conclusão
+  status          String    @default("Pendente")
+  progressPercent Float     @default(0) // Progresso automático baseado em datas
+  stages          String? // Etapas da tarefa (kick off, desenvolvimento, entrega, etc.) armazenadas como CSV
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  project         Project   @relation(fields: [projectId], references: [id])
+  subtasks        Subtask[]
 }
 
 model Subtask {
-  id          String   @id @default(uuid())
+  id          String    @id @default(uuid())
   scheduleId  String
-  name        String   // Nome da subtarefa
+  name        String // Nome da subtarefa
   description String?
-  status      String   @default("Pendente") // Pendente, Em andamento, Concluída
+  status      String    @default("Pendente") // Pendente, Em andamento, Concluída
   startDate   DateTime?
   endDate     DateTime?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  schedule    Schedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  schedule    Schedule  @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
 }
 
 model Investment {

@@ -5,8 +5,8 @@ async function testNativePrisma() {
   // Config para o adapter
   const config = {
     server: 'localhost',
-    user: 'tiago',
-    password: 'SenhaForte123!',
+    user: 'duda',
+    password: 'duda123',
     database: 'master',
     options: {
       encrypt: false, // Local SQL Server

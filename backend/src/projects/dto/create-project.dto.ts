@@ -3,6 +3,10 @@ import { IsString, IsNotEmpty, IsOptional, IsNumber, IsDateString } from 'class-
 export class CreateProjectDto {
     @IsString()
     @IsNotEmpty()
+    code: string;
+
+    @IsString()
+    @IsNotEmpty()
     name: string;
 
     @IsString()

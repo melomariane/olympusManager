@@ -2,8 +2,8 @@ const sql = require('mssql');
 
 async function testSqlAuthInsert() {
   const config = {
-    user: 'tiago',
-    password: 'SenhaForte123!',
+    user: 'duda',
+    password: 'duda123',
     server: 'localhost',
     database: 'master',
     options: {
